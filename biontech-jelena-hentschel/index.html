@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><!--dfs-lead-2026-12-26-->
+<meta name="viewport" content="width=1344, viewport-fit=cover"><meta name="robots" content="noindex">
+<title>3DforScience for BioNTech</title>
+<style>html,body{margin:0;height:100%;background:#000}</style>
+<script>
+(function(){var L={"f": "Jelena", "l": "Hentschel", "s": "Celina Kallenbach", "c": "BioNTech", "g": "/_bio/biontech/logo.png", "a": "oncology and infectious diseases", "w": "/_bio/biontech/shot.jpg"},D='/_bio/deck.html';
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+fetch(D+'?v=2',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.text()}).then(function(h){
+var P={'{First name}':L.f,'{Last name}':L.l,'{Sender}':L.s,'{Company}':L.c,'{Logo}':L.g,'{Shot}':L.w,'{area}':L.a};
+h=h.split('{H1}').join(L.h?' style="font-size:'+L.h+'"':'');
+for(var k in P)if(P[k]!==undefined)h=h.split(k).join(esc(P[k]));
+document.open();document.write(h);document.close();
+}).catch(function(e){document.body.innerHTML='<p style="color:#fff;font:16px Arial;padding:40px">Loading the presentation failed ('+e.message+'). Please reload.</p>'});
+})();
+</script></head><body></body></html>
