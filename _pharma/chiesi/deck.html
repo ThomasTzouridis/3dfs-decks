@@ -385,18 +385,18 @@ setInterval(()=>{if(document.visibilityState==='visible')send('ping',{secs:Math.
 <!--dfs-wheel--><script>
 /* one scroll of the mouse wheel or touchpad = one slide, up and down */
 (function(){
-var last=0,lastA=0,acc=0,moved=-9999,tail=false;
+var last=0,lastA=0,lastV=0,acc=0,moved=-9999,tail=false;
 function off(){return document.documentElement.classList.contains('dfsm')||(document.body&&document.body.classList.contains('dfsm'))}
 function onWheel(e){
   var R=window.Reveal;
   if(e.ctrlKey||off()||!R||!R.isReady||!R.isReady()||(R.isOverview&&R.isOverview()))return;
   e.preventDefault();
-  var d=e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?800:1),a=Math.abs(d),now=performance.now(),gap=now-last,prev=lastA,since=now-moved;
+  var d=e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?800:1),a=Math.abs(d),now=e.timeStamp||performance.now(),gap=now-last,prev=lastA,v=a/Math.max(gap,16),prevV=lastV,since=now-moved;
   if(Math.abs(e.deltaX)>a||!a)return;
-  last=now;lastA=a;
+  last=now;lastA=a;lastV=v;
   if(since<700)return;
   if(tail&&gap<170){
-    var flick=a>prev*1.7+12,spin=a>=90&&a===prev&&since>1100;
+    var flick=a>prev*1.7+12&&v>prevV*1.7,spin=a>=90&&a===prev&&since>1100;
     if(!flick&&!spin)return;
   }
   tail=false;
