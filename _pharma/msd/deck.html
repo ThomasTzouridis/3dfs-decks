@@ -383,5 +383,46 @@ document.addEventListener('click',e=>{if(e.target.closest('a[href*="bookings.clo
 let gone=0;const bye=()=>{if(gone)return;gone=1;send('leave',{secs:Math.round(act/1000),max})};document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')bye();else gone=0});addEventListener('pagehide',bye);
 setInterval(()=>{if(document.visibilityState==='visible')send('ping',{secs:Math.round(act/1000),max})},30000);
 })();</script>
+<!--dfs-wheel--><script>
+/* one scroll of the mouse wheel or touchpad = one slide, up and down */
+(function(){
+var last=0,lastA=0,acc=0,moved=-9999,tail=false;
+function off(){return document.documentElement.classList.contains('dfsm')||(document.body&&document.body.classList.contains('dfsm'))}
+function onWheel(e){
+  var R=window.Reveal;
+  if(e.ctrlKey||off()||!R||!R.isReady||!R.isReady()||(R.isOverview&&R.isOverview()))return;
+  e.preventDefault();
+  var d=e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?800:1),a=Math.abs(d),now=performance.now(),gap=now-last,prev=lastA,since=now-moved;
+  if(Math.abs(e.deltaX)>a||!a)return;
+  last=now;lastA=a;
+  if(since<700)return;
+  if(tail&&gap<170){
+    var flick=a>prev*1.7+12,spin=a>=90&&a===prev&&since>1100;
+    if(!flick&&!spin)return;
+  }
+  tail=false;
+  if(gap>250||(acc>0)!==(d>0))acc=0;
+  acc+=d;
+  if(Math.abs(acc)<30)return;
+  var down=acc>0;acc=0;moved=now;tail=true;
+  if(down)R.next();else R.prev();
+}
+window.addEventListener('wheel',onWheel,{passive:false,capture:true});
+/* embedded video players swallow the wheel: a clear cover passes scrolling on, a click starts the video */
+function cover(){
+  [].forEach.call(document.querySelectorAll('.reveal iframe'),function(f){
+    var p=f.parentNode;if(!p||p.querySelector('.dfs-cover')||off())return;
+    if(getComputedStyle(p).position==='static')p.style.position='relative';
+    var c=document.createElement('div');c.className='dfs-cover';
+    c.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;z-index:5;cursor:pointer';
+    c.addEventListener('click',function(){c.style.display='none';try{f.contentWindow.postMessage('{"method":"play"}','*')}catch(e){}});
+    p.appendChild(c);
+    p.addEventListener('mouseleave',function(){c.style.display='block'});
+  });
+}
+window.addEventListener('load',function(){setTimeout(cover,800)});
+var t=setInterval(function(){if(window.Reveal&&window.Reveal.isReady&&window.Reveal.isReady()){clearInterval(t);cover()}},400);
+})();
+</script>
 </body>
 </html>
